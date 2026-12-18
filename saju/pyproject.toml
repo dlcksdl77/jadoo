@@ -6,7 +6,8 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest", "pymeeus", "korean_lunar_calendar"]
+ai = ["anthropic>=2.22"]
+dev = ["pytest", "pymeeus", "korean_lunar_calendar", "anthropic>=2.22"]
 
 [project.scripts]
 saju = "saju_engine.cli:main"

@@ -6,7 +6,8 @@
 ## 진행 상황
 
 - [x] 1단계: 계산 엔진 + 검증 테스트
-- [ ] 2단계: AI 풀이 연결 (Claude API, 서버 함수)
+- [x] 2단계: AI 풀이 모듈 (`saju_engine/interpret.py`)
+- [ ] 2단계: 서버 함수로 감싸기 (웹에서 호출, API 키는 서버에만)
 - [ ] 3단계: 웹 화면 + 배포
 
 ## 사용
@@ -26,6 +27,18 @@ print(chart.luck.start_age)   # 7.24...
 chart.to_json()               # schema_version 1.0
 ```
 
+## AI 풀이
+
+```bash
+pip install -e ".[ai]"
+ant auth login            # 또는 ANTHROPIC_API_KEY 설정
+python -m saju_engine.interpret --birth 1990-02-06 --time 10:30 --gender male
+python -m saju_engine.interpret --birth 1990-02-06 --time 10:30 --gender male --topics 성격,재물 --dry-run
+```
+
+계산된 JSON 만 Claude(`claude-opus-5-5`)에 넘기고, 모델은 다시 계산하지 않고 근거를 붙여 풀이한다.
+기본 주제는 성격·재물·연애·진로·직업·적성.
+
 ## 구조
 
 | 모듈 | 역할 |
@@ -37,6 +50,7 @@ chart.to_json()               # schema_version 1.0
 | `ten_gods.py` | 십성, 12운성, 지장간, 오행, 음양, 신살, 공망 |
 | `luck_cycles.py` | 대운(대운수 소수까지), 세운, 월운 |
 | `chart.py` | 전체 결과와 JSON 직렬화 |
+| `interpret.py` | Claude API 로 주제별 풀이 (선택 기능) |
 | `tools/` | `_vsop87d.py`, `_kasi_lunar.py` 계수표 생성기 |
 
 ## 기본값 (바꿀 수 있음)
@@ -47,7 +61,7 @@ chart.to_json()               # schema_version 1.0
 - 오행 분포: 표면 8글자(`elements`)와 지장간 0.5 가중(`elements_with_hidden`)을 함께 제공
 - 대운 나이: 출생 시점 0세 기준(만 나이). 세는나이는 +1
 
-## 검증 (`pytest`, 40개 통과)
+## 검증 (`pytest`, 43개 통과)
 
 | 항목 | 결과 |
 | --- | --- |
