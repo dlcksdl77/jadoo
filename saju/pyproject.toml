@@ -1,0 +1,18 @@
+[project]
+name = "saju-engine"
+version = "1.0.0"
+description = "만세력·사주 계산 엔진 (개인용 사주 웹사이트)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "pymeeus", "korean_lunar_calendar"]
+
+[project.scripts]
+saju = "saju_engine.cli:main"
+
+[tool.setuptools]
+packages = ["saju_engine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
